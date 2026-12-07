@@ -37,11 +37,16 @@ export default function betterNew(pi: ExtensionAPI) {
 	pi.registerCommand("effort", {
 		description: "Set the thinking level (same as /thinking)",
 		handler: async (args, ctx) => {
+			// The same status line /thinking shows.
+			const setLevel = (level: ThinkingLevel) => {
+				pi.setThinkingLevel(level);
+				ctx.ui.notify(`Thinking level: ${level}`, "info");
+			};
 			const levels: ThinkingLevel[] = ctx.model ? getSupportedThinkingLevels(ctx.model) : [];
 			const wanted = args.trim();
 			if (wanted) {
 				const level = levels.find((l) => l.toLowerCase() === wanted.toLowerCase());
-				if (level) pi.setThinkingLevel(level);
+				if (level) setLevel(level);
 				else ctx.ui.notify(`Unknown thinking level "${wanted}". Available levels: ${levels.join(", ")}.`, "error");
 				return;
 			}
@@ -57,7 +62,7 @@ export default function betterNew(pi: ExtensionAPI) {
 						pi.getSettings().defaultThinkingLevel ?? "medium",
 					),
 			);
-			if (level) pi.setThinkingLevel(level);
+			if (level) setLevel(level);
 		},
 	});
 }

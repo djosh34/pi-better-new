@@ -60,10 +60,11 @@ async function send(text: string) {
 	const before = requests.length;
 	await type(text);
 	await waitFor(() => requests.length > before, `a request for "${text}"`);
-	return requests[requests.length - 1];
+	return requests[before];
 }
 
-const userTexts = (r: Request) => r.messages.filter((m) => m.role === "user").map((m) => JSON.stringify(m.content));
+// The conversation part of a request: everything but pi's own system prompt.
+const turns = (r: Request) => r.messages.filter((m) => m.role !== "system" && m.role !== "developer");
 
 test("a new session keeps model and thinking level, and starts fresh", async () => {
 	await waitFor(() => screen.includes("better-new"), "pi to load the extension");
@@ -80,8 +81,9 @@ test("a new session keeps model and thinking level, and starts fresh", async () 
 		await type(reset);
 		const r = await send(`fresh after ${reset}`);
 		expect([r.model, r.reasoning_effort]).toEqual(["b", "high"]);
-		expect(userTexts(r)).toHaveLength(1);
-		expect(userTexts(r)[0]).toContain(`fresh after ${reset}`);
+		expect(turns(r)).toHaveLength(1);
+		expect(turns(r)[0].role).toBe("user");
+		expect(JSON.stringify(turns(r)[0].content)).toContain(`fresh after ${reset}`);
 	}
 
 	// A level that does not match changes nothing.

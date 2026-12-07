@@ -1,10 +1,6 @@
 # pi-better-new
 
-A [pi](https://github.com/earendil-works/pi) extension:
-
-- A new session (`/new`, `/clear`, the new-session key) keeps the model and thinking level of the session you leave.
-- `/clear` is a shortcut for `/new`.
-- `/effort` is a shortcut for `/thinking`. It does not save a default.
+A [pi](https://github.com/earendil-works/pi) extension: `/new` keeps the model and thinking level, `/clear` is `/new`, `/effort` is `/thinking`.
 
 ## Install
 
