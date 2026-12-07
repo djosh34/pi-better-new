@@ -78,12 +78,12 @@ test("a new session keeps model and thinking level, and starts fresh", async () 
 	expect([old.model, old.reasoning_effort]).toEqual(["b", "high"]);
 
 	for (const reset of ["/new", "/clear"]) {
+		const first = requests.length;
 		await type(reset);
-		const r = await send(`fresh after ${reset}`);
+		await send(`fresh after ${reset}`);
+		const r = requests[first];
 		expect([r.model, r.reasoning_effort]).toEqual(["b", "high"]);
-		expect(turns(r)).toHaveLength(1);
-		expect(turns(r)[0].role).toBe("user");
-		expect(JSON.stringify(turns(r)[0].content)).toContain(`fresh after ${reset}`);
+		expect(turns(r)).toEqual([{ role: "user", content: [{ type: "text", text: `fresh after ${reset}` }] }]);
 	}
 
 	// A level that does not match changes nothing.

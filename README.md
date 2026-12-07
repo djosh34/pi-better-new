@@ -1,6 +1,6 @@
 # pi-better-new
 
-A [pi](https://github.com/earendil-works/pi) extension: `/new` keeps the model and thinking level, `/clear` is `/new`, `/effort` is `/thinking`.
+A [pi](https://github.com/earendil-works/pi) extension.
 
 ## Install
 
