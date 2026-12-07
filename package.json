@@ -1,0 +1,10 @@
+{
+  "name": "pi-better-new",
+  "private": true,
+  "keywords": ["pi-package"],
+  "pi": { "extensions": ["./extensions/better-new.ts"] },
+  "peerDependencies": {
+    "@earendil-works/pi-ai": "*",
+    "@earendil-works/pi-coding-agent": "*"
+  }
+}
